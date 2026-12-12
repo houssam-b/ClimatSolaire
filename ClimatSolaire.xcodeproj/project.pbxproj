@@ -1,0 +1,17 @@
+{archiveVersion=1; classes={}; objectVersion=77; objects={
+AAAAAAAAAAAAAAAAAAAAAAA1={isa=PBXProject;buildConfigurationList=AAAAAAAAAAAAAAAAAAAAAAA2;mainGroup=AAAAAAAAAAAAAAAAAAAAAAA3;productRefGroup=AAAAAAAAAAAAAAAAAAAAAAA4;targets=(AAAAAAAAAAAAAAAAAAAAAAA5,);developmentRegion=fr;knownRegions=(fr,en,Base,);preferredProjectObjectVersion=77;};
+AAAAAAAAAAAAAAAAAAAAAAA3={isa=PBXGroup;children=(AAAAAAAAAAAAAAAAAAAAAAA6,AAAAAAAAAAAAAAAAAAAAAAA4,);sourceTree="<group>";};
+AAAAAAAAAAAAAAAAAAAAAAA4={isa=PBXGroup;name=Products;children=(AAAAAAAAAAAAAAAAAAAAAAA7,);sourceTree="<group>";};
+AAAAAAAAAAAAAAAAAAAAAAA6={isa=PBXFileSystemSynchronizedRootGroup;path=ClimatSolaire;sourceTree="<group>";};
+AAAAAAAAAAAAAAAAAAAAAAA7={isa=PBXFileReference;explicitFileType=wrapper.application;path=ClimatSolaire.app;sourceTree=BUILT_PRODUCTS_DIR;};
+AAAAAAAAAAAAAAAAAAAAAAA5={isa=PBXNativeTarget;name=ClimatSolaire;productName=ClimatSolaire;productReference=AAAAAAAAAAAAAAAAAAAAAAA7;productType="com.apple.product-type.application";buildConfigurationList=AAAAAAAAAAAAAAAAAAAAAAA8;buildPhases=(AAAAAAAAAAAAAAAAAAAAAAA9,AAAAAAAAAAAAAAAAAAAAAA10,AAAAAAAAAAAAAAAAAAAAAA11,);fileSystemSynchronizedGroups=(AAAAAAAAAAAAAAAAAAAAAAA6,);dependencies=();buildRules=();};
+AAAAAAAAAAAAAAAAAAAAAAA9={isa=PBXSourcesBuildPhase;files=();buildActionMask=2147483647;runOnlyForDeploymentPostprocessing=0;};
+AAAAAAAAAAAAAAAAAAAAAA10={isa=PBXFrameworksBuildPhase;files=();buildActionMask=2147483647;runOnlyForDeploymentPostprocessing=0;};
+AAAAAAAAAAAAAAAAAAAAAA11={isa=PBXResourcesBuildPhase;files=();buildActionMask=2147483647;runOnlyForDeploymentPostprocessing=0;};
+AAAAAAAAAAAAAAAAAAAAAAA2={isa=XCConfigurationList;buildConfigurations=(AAAAAAAAAAAAAAAAAAAAAA12,AAAAAAAAAAAAAAAAAAAAAA13,);defaultConfigurationName=Release;};
+AAAAAAAAAAAAAAAAAAAAAA12={isa=XCBuildConfiguration;name=Debug;buildSettings={SDKROOT=iphoneos;IPHONEOS_DEPLOYMENT_TARGET=17.0;CLANG_ENABLE_MODULES=YES; };};
+AAAAAAAAAAAAAAAAAAAAAA13={isa=XCBuildConfiguration;name=Release;buildSettings={SDKROOT=iphoneos;IPHONEOS_DEPLOYMENT_TARGET=17.0;CLANG_ENABLE_MODULES=YES; };};
+AAAAAAAAAAAAAAAAAAAAAAA8={isa=XCConfigurationList;buildConfigurations=(AAAAAAAAAAAAAAAAAAAAAA14,AAAAAAAAAAAAAAAAAAAAAA15,);defaultConfigurationName=Release;};
+AAAAAAAAAAAAAAAAAAAAAA14={isa=XCBuildConfiguration;name=Debug;buildSettings={GENERATE_INFOPLIST_FILE=YES;INFOPLIST_KEY_UIApplicationSceneManifest_Generation=YES;INFOPLIST_KEY_UILaunchScreen_Generation=YES;PRODUCT_NAME=ClimatSolaire;PRODUCT_BUNDLE_IDENTIFIER=fr.houssamwail.ClimatSolaire;TARGETED_DEVICE_FAMILY=1;SWIFT_VERSION=5.0; };};
+AAAAAAAAAAAAAAAAAAAAAA15={isa=XCBuildConfiguration;name=Release;buildSettings={GENERATE_INFOPLIST_FILE=YES;INFOPLIST_KEY_UIApplicationSceneManifest_Generation=YES;INFOPLIST_KEY_UILaunchScreen_Generation=YES;PRODUCT_NAME=ClimatSolaire;PRODUCT_BUNDLE_IDENTIFIER=fr.houssamwail.ClimatSolaire;TARGETED_DEVICE_FAMILY=1;SWIFT_VERSION=5.0; };};
+};rootObject=AAAAAAAAAAAAAAAAAAAAAAA1;}
