@@ -1,0 +1,15 @@
+<Scheme version="1.7">
+<BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+<BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="AAAAAAAAAAAAAAAAAAAAAAA5" BuildableName="ClimatSolaire.app" BlueprintName="ClimatSolaire" ReferencedContainer="container:ClimatSolaire.xcodeproj"/>
+</BuildActionEntry></BuildActionEntries></BuildAction>
+<TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB">
+<Testables><TestableReference skipped="NO">
+<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="AAAAAAAAAAAAAAAAAAAAAA16" BuildableName="ClimatSolaireUITests.xctest" BlueprintName="ClimatSolaireUITests" ReferencedContainer="container:ClimatSolaire.xcodeproj"/>
+</TestableReference></Testables></TestAction>
+<LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0">
+<BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="AAAAAAAAAAAAAAAAAAAAAAA5" BuildableName="ClimatSolaire.app" BlueprintName="ClimatSolaire" ReferencedContainer="container:ClimatSolaire.xcodeproj"/></BuildableProductRunnable></LaunchAction>
+<ProfileAction buildConfiguration="Release"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="AAAAAAAAAAAAAAAAAAAAAAA5" BuildableName="ClimatSolaire.app" BlueprintName="ClimatSolaire" ReferencedContainer="container:ClimatSolaire.xcodeproj"/></BuildableProductRunnable></ProfileAction>
+<AnalyzeAction buildConfiguration="Debug"/>
+<ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+</Scheme>

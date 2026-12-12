@@ -2,11 +2,12 @@
 
 Projet iPhone en SwiftUI et MapKit, cible iOS 17 minimum. Environnement de développement local avec Xcode 27 et Swift 6.4.
 
-## Lancer le projet
+## Compiler et lancer le projet dans Xcode
 
-Ouvrir le dossier dans VS Code et utiliser Cmd + Maj + B ou lancer `./run.sh` dans le terminal. Le script utilise Xcode dans /Applications et choisit un simulateur iPhone disponible. Il ne modifie pas les réglages globaux du Mac.
+1. Ouvrir `ClimatSolaire.xcodeproj` dans Xcode.
+2. Sélectionner le schéma `ClimatSolaire` et un simulateur iPhone sous iOS 17 ou une version ultérieure.
 
-## Première version
+## Vérification manuelle
 
 Choisir un point par appui long sur la carte puis changer d’onglet pour retrouver ses coordonnées. La carte démarre à Orléans. Les quatre analyses restent à développer.
 

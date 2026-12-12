@@ -1,23 +1,8 @@
 import SwiftUI
 import MapKit
 
-@Observable
-final class PlaceModel {
-    var showMap = false
-    var place: Place?
-    func select(_ coordinate: CLLocationCoordinate2D) {
-        place = Place(coordinate: coordinate)
-        showMap = false
-    }
-}
-
-struct Place {
-    let coordinate: CLLocationCoordinate2D
-    var name: String { String(format: "%.4f°, %.4f°", coordinate.latitude, coordinate.longitude) }
-}
-
 struct PlaceMap: View {
-    let model: PlaceModel
+    let model: PlaceViewModel
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {

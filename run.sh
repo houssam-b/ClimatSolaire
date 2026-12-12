@@ -6,6 +6,5 @@ id=$(xcrun simctl list devices available | awk '/^-- iOS / {ios=$3} /iPhone/ && 
 [[ -n "$id" ]] || { echo "Crée un simulateur iPhone sous iOS 17 ou plus dans Xcode."; exit 1; }
 xcodebuild -quiet -project ClimatSolaire.xcodeproj -scheme ClimatSolaire -configuration Debug -destination "id=$id" -derivedDataPath build build
 xcrun simctl bootstatus "$id" -b
-open -a Simulator --args -CurrentDeviceUDID "$id"
 xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/ClimatSolaire.app
 xcrun simctl launch --terminate-running-process "$id" fr.houssamwail.ClimatSolaire
