@@ -12,12 +12,15 @@ struct MainTabView: View {
                             .font(.system(size: 66))
                             .symbolRenderingMode(.multicolor)
                         Text(model.place?.name ?? "Choisis un lieu")
+                            .lineLimit(3)
                             .font(.title.bold())
                         Text(model.place == nil ? section.prompt : "Lieu sélectionné pour les quatre onglets. Analyse à venir.")
                             .foregroundStyle(.secondary)
+                        Button("Rechercher un lieu") { model.showSearch = true }
+                            .buttonStyle(.borderedProminent)
                         Button(model.place == nil ? "Choisir sur la carte" : "Changer de lieu") {
                             model.showMap = true
-                        }.buttonStyle(.borderedProminent)
+                        }.buttonStyle(.bordered)
                     }
                     .multilineTextAlignment(.center).padding(28)
                     .navigationTitle(section.rawValue)
@@ -25,6 +28,9 @@ struct MainTabView: View {
             }
         }.tint(.teal)
         .sheet(isPresented: $model.showMap) { PlaceMap(model: model) }
+        .sheet(isPresented: $model.showSearch, onDismiss: model.resetSearch) {
+            PlaceSearchView(model: model)
+        }
     }
 }
 
