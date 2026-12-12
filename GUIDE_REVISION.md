@@ -51,8 +51,33 @@ Elle garde le lieu choisi et ferme la recherche ou la carte. Grâce à `@Observa
 
 **Pour réviser à deux**, l’un fait la démonstration et l’autre explique pourquoi Paris reste sélectionné. Puis inversez les rôles.
 
-## Premier essai NASA POWER — Paris
+## Climat — Ce qu’on vient d’ajouter
 
-On a testé [la requête pour Paris](https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M&community=RE&longitude=2.3522&latitude=48.8566&start=1981&end=2025&format=JSON) en dehors de l’application. Dans le JSON, `properties.parameter.T2M` contient les températures à deux mètres du sol en °C. Pour 1981, `198101` désigne janvier et `198113` la moyenne annuelle. On garde les clés qui finissent par `13` et on vérifie que chaque année est présente et différente de la valeur manquante `-999`.
+**Pourquoi l’écran n’a-t-il pas changé ?** On sait maintenant lire les températures de la NASA. Il reste à les récupérer pour la ville choisie, à calculer le réchauffement dans l’application et à afficher le graphique.
 
-Sur les 45 années complètes de 1981 à 2025, on compare les dix premières aux dix dernières. Au point étudié, la moyenne passe de 10,03 °C à 11,63 °C, soit **+1,60 °C**. Comparer deux décennies réduit l’influence d’une année exceptionnelle.
+### Exemple avec Paris
+
+1. On a enregistré [la réponse de la NASA](ClimatSolaireTests/ParisT2M.json) pour tester le code sans Internet.
+2. [ClimateData.swift](ClimatSolaire/Models/ClimateData.swift) lit les températures à deux mètres du sol (`T2M`). La clé `198101` désigne janvier 1981 et `198113` la moyenne annuelle, soit **9,75 °C**.
+3. Dans `annualTemperatures(in:)`, `map` parcourt les années et ajoute le suffixe `13` à chacune pour retrouver sa moyenne. On obtient 45 températures dans l’ordre, de 1981 à 2025.
+
+**Pourquoi vérifier les valeurs ?** Une température de −5,2 °C est possible. Dans ce fichier, −999 signifie que la donnée manque. Le code signale l’année concernée pour éviter de fausser le calcul.
+
+### Comment vérifier dans Xcode ?
+
+Appuie sur **⌘U** et ouvre [ClimateDataTests.swift](ClimatSolaireTests/ClimateDataTests.swift). Les quatre tests ont réussi.
+
+| Test | Ce qu’on vérifie |
+|---|---|
+| Paris | Les 45 années sont dans l’ordre. On retrouve 9,75 °C en 1981 et 11,89 °C en 2025. |
+| Température négative | On garde la moyenne annuelle de −5,2 °C et on ignore la valeur de janvier. |
+| Année absente | Si la moyenne de 1982 manque, le code signale 1982. |
+| Valeur −999 | Le code signale une donnée manquante. |
+
+**À retenir pour l’oral.** Pour estimer le réchauffement, on comparera deux périodes de dix ans afin de limiter l’effet d’une année exceptionnelle. Notre essai hors de l’application avec [les données de Paris](https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M&community=RE&longitude=2.3522&latitude=48.8566&start=1981&end=2025&format=JSON) donne 11,63 °C (2016–2025) − 10,03 °C (1981–1990) = **+1,60 °C**.
+
+## Comment récupérer les températures d’un lieu ?
+
+[NASAPowerService.swift](ClimatSolaire/Services/NASAPowerService.swift) prépare une requête avec les coordonnées du lieu et les années de 1981 à la dernière année complète. En 2026, il s’arrête donc à 2025. Avec `try await`, il attend la réponse sans bloquer l’écran. Si la NASA répond avec le statut HTTP 200, le service confie le JSON à `ClimateData` et renvoie les moyennes annuelles.
+
+[Les deux tests du service](ClimatSolaireTests/NASAPowerServiceTests.swift) remplacent Internet par une réponse locale. Le premier vérifie la requête et les 45 températures de Paris. Le second simule un serveur indisponible (HTTP 503) et vérifie que le service signale une erreur.

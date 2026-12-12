@@ -14,10 +14,18 @@
 			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAAA5;
 			remoteInfo = ClimatSolaire;
 		};
+		3B46BEC330CD2E5E00AD9150 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAAA1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAAA5;
+			remoteInfo = ClimatSolaire;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		AAAAAAAAAAAAAAAAAAAAAA18 /* ClimatSolaireUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ClimatSolaireUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAAAAAAAAAAAAAAAAAAAAA26 /* ClimatSolaireTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ClimatSolaireTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAAAAAAAAAAAAAAAAAAAAAA7 /* ClimatSolaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = ClimatSolaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -25,6 +33,11 @@
 		AAAAAAAAAAAAAAAAAAAAAA17 /* ClimatSolaireUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ClimatSolaireUITests;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA25 /* ClimatSolaireTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ClimatSolaireTests;
 			sourceTree = "<group>";
 		};
 		AAAAAAAAAAAAAAAAAAAAAAA6 /* ClimatSolaire */ = {
@@ -49,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				AAAAAAAAAAAAAAAAAAAAAAA6 /* ClimatSolaire */,
+				AAAAAAAAAAAAAAAAAAAAAA25 /* ClimatSolaireTests */,
 				AAAAAAAAAAAAAAAAAAAAAA17 /* ClimatSolaireUITests */,
 				AAAAAAAAAAAAAAAAAAAAAAA4 /* Products */,
 			);
@@ -58,6 +72,7 @@
 			isa = PBXGroup;
 			children = (
 				AAAAAAAAAAAAAAAAAAAAAAA7 /* ClimatSolaire.app */,
+				AAAAAAAAAAAAAAAAAAAAAA26 /* ClimatSolaireTests.xctest */,
 				AAAAAAAAAAAAAAAAAAAAAA18 /* ClimatSolaireUITests.xctest */,
 			);
 			name = Products;
@@ -84,6 +99,26 @@
 			productName = ClimatSolaireUITests;
 			productReference = AAAAAAAAAAAAAAAAAAAAAA18 /* ClimatSolaireUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA24 /* ClimatSolaireTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA27 /* Build configuration list for PBXNativeTarget "ClimatSolaireTests" */;
+			buildPhases = (
+				AAAAAAAAAAAAAAAAAAAAAA28 /* Sources */,
+				AAAAAAAAAAAAAAAAAAAAAA32 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AAAAAAAAAAAAAAAAAAAAAA29 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AAAAAAAAAAAAAAAAAAAAAA25 /* ClimatSolaireTests */,
+			);
+			name = ClimatSolaireTests;
+			productName = ClimatSolaireTests;
+			productReference = AAAAAAAAAAAAAAAAAAAAAA26 /* ClimatSolaireTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		AAAAAAAAAAAAAAAAAAAAAAA5 /* ClimatSolaire */ = {
 			isa = PBXNativeTarget;
@@ -127,6 +162,7 @@
 			projectRoot = "";
 			targets = (
 				AAAAAAAAAAAAAAAAAAAAAAA5 /* ClimatSolaire */,
+				AAAAAAAAAAAAAAAAAAAAAA24 /* ClimatSolaireTests */,
 				AAAAAAAAAAAAAAAAAAAAAA16 /* ClimatSolaireUITests */,
 			);
 		};
@@ -140,10 +176,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAAAAAAAAAAAAAAAAAAAAA32 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		AAAAAAAAAAAAAAAAAAAAAA20 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA28 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -165,6 +215,11 @@
 			target = AAAAAAAAAAAAAAAAAAAAAAA5 /* ClimatSolaire */;
 			targetProxy = 3B46BE7730CD0C2700AD9150 /* PBXContainerItemProxy */;
 		};
+		AAAAAAAAAAAAAAAAAAAAAA29 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AAAAAAAAAAAAAAAAAAAAAAA5 /* ClimatSolaire */;
+			targetProxy = 3B46BEC330CD2E5E00AD9150 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -172,6 +227,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 			};
@@ -236,6 +292,32 @@
 			};
 			name = Release;
 		};
+		AAAAAAAAAAAAAAAAAAAAAA30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = fr.houssamwail.ClimatSolaireTests;
+				PRODUCT_NAME = ClimatSolaireTests;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClimatSolaire.app/ClimatSolaire";
+			};
+			name = Debug;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA31 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = fr.houssamwail.ClimatSolaireTests;
+				PRODUCT_NAME = ClimatSolaireTests;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClimatSolaire.app/ClimatSolaire";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -244,6 +326,15 @@
 			buildConfigurations = (
 				AAAAAAAAAAAAAAAAAAAAAA22 /* Debug */,
 				AAAAAAAAAAAAAAAAAAAAAA23 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA27 /* Build configuration list for PBXNativeTarget "ClimatSolaireTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAAAAAAAAAAAAAAAAAAAAA30 /* Debug */,
+				AAAAAAAAAAAAAAAAAAAAAA31 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
