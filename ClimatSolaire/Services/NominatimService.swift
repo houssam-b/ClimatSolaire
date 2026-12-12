@@ -11,6 +11,7 @@ actor NominatimService {
 
     private struct ResultItem: Codable {
         let display_name: String
+        let name: String?
         let lat: String
         let lon: String
     }
@@ -42,7 +43,7 @@ actor NominatimService {
                   (-90...90).contains(lat), (-180...180).contains(lon) else {
                 throw URLError(.cannotParseResponse)
             }
-            return Place(coordinate: .init(latitude: lat, longitude: lon), label: item.display_name)
+            return Place(coordinate: .init(latitude: lat, longitude: lon), label: item.display_name, shortName: item.name)
         }
     }
 }

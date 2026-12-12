@@ -7,26 +7,11 @@ struct MainTabView: View {
         TabView {
             ForEach(SectionInfo.allCases, id: \.self) { section in
                 NavigationStack {
-                    VStack(spacing: 22) {
-                        Image(systemName: section.icon)
-                            .font(.system(size: 66))
-                            .symbolRenderingMode(.multicolor)
-                        Text(model.place?.name ?? "Choisis un lieu")
-                            .lineLimit(3)
-                            .font(.title.bold())
-                        Text(model.place == nil ? section.prompt : "Lieu sélectionné pour les quatre onglets. Analyse à venir.")
-                            .foregroundStyle(.secondary)
-                        Button("Rechercher un lieu") { model.showSearch = true }
-                            .buttonStyle(.borderedProminent)
-                        Button(model.place == nil ? "Choisir sur la carte" : "Changer de lieu") {
-                            model.showMap = true
-                        }.buttonStyle(.bordered)
-                    }
-                    .multilineTextAlignment(.center).padding(28)
-                    .navigationTitle(section.rawValue)
+                    SectionHome(section: section, model: model)
+                        .navigationTitle(section.rawValue)
                 }.tabItem { Label(section.rawValue, systemImage: section.icon) }
             }
-        }.tint(.teal)
+        }
         .sheet(isPresented: $model.showMap) { PlaceMap(model: model) }
         .sheet(isPresented: $model.showSearch, onDismiss: model.resetSearch) {
             PlaceSearchView(model: model)
@@ -44,6 +29,15 @@ enum SectionInfo: String, CaseIterable {
         case .fire: "flame.fill"
         }
     }
+    var accent: Color {
+        switch self {
+        case .climate: .blue
+        case .solar: .orange
+        case .cost: .green
+        case .fire: .red
+        }
+    }
+
     var prompt: String {
         switch self {
         case .climate: "Comment la température a-t-elle évolué depuis 1981 ?"

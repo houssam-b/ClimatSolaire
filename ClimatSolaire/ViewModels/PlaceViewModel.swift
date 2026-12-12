@@ -1,3 +1,4 @@
+import MapKit
 import CoreLocation
 import Foundation
 import Observation
@@ -7,7 +8,14 @@ final class PlaceViewModel {
     var showMap = false
     var showSearch = false
     var place: Place?
-    var query = "" { didSet { resetSearch() } }
+    let suggestions = PlaceSuggestions()
+    var query = "" {
+        didSet {
+            guard query != oldValue else { return }
+            resetSearch()
+            suggestions.update(query)
+        }
+    }
     private(set) var results: [Place] = []
     private(set) var loading = false
     private(set) var message: String?
@@ -15,11 +23,28 @@ final class PlaceViewModel {
     private var task: Task<Void, Never>?
 
     func resetSearch() {
+        suggestions.clear()
         task?.cancel()
         task = nil
         loading = false
         results = []
         message = nil
+    }
+
+    func chooseSuggestion(_ item: MKLocalSearchCompletion) {
+        resetSearch()
+        loading = true
+        task = Task {
+            do {
+                let choice = try await suggestions.resolve(item)
+                guard !Task.isCancelled else { return }
+                select(choice)
+            } catch {
+                guard !Task.isCancelled else { return }
+                message = "Lieu indisponible. Relance la recherche pour voir les résultats OpenStreetMap."
+            }
+            loading = false
+        }
     }
 
     func search() {

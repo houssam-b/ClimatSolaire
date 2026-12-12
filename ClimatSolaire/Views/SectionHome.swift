@@ -1,0 +1,75 @@
+import SwiftUI
+
+extension Color {
+    static let sky = Color(red: 0.47, green: 0.81, blue: 1)
+    static let ocean = Color(red: 0.02, green: 0.36, blue: 0.59)
+}
+
+struct SectionHome: View {
+    let section: SectionInfo
+    let model: PlaceViewModel
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                overview
+                locationCard
+            }
+            .frame(maxWidth: 560)
+            .padding(20)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    private var overview: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Image(systemName: section.icon)
+                .font(.title)
+                .foregroundStyle(section.accent)
+                .frame(width: 56, height: 56)
+                .background(.background, in: Circle())
+                .accessibilityHidden(true)
+            Text(section.prompt)
+                .font(.title2.bold())
+                .fontDesign(.rounded)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(22)
+        .background {
+            let base = Color(uiColor: .systemBackground)
+            LinearGradient(colors: [.sky, .sky.opacity(0.22)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                .opacity(scheme == .dark ? 0.35 : 1)
+                .background(base)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24))
+    }
+
+    private var locationCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Label(model.place?.name ?? "Choisis un lieu", systemImage: "mappin.circle.fill")
+                .font(.title3.bold())
+                .symbolRenderingMode(.hierarchical)
+            Text(model.place == nil ? "Ton choix s’appliquera aux quatre onglets." : "Lieu partagé entre les quatre onglets. Analyse à venir.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Button { model.showSearch = true } label: {
+                Label("Rechercher un lieu", systemImage: "magnifyingglass")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(.white)
+                    .background(Color.ocean, in: RoundedRectangle(cornerRadius: 14))
+            }
+            Button { model.showMap = true } label: {
+                Label("Choisir sur la carte", systemImage: "map")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Color.sky.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
+            }
+        }
+        .font(.headline)
+        .padding(20)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+        .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
+    }
+}
