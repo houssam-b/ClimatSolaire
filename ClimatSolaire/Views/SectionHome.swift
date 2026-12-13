@@ -24,6 +24,7 @@ struct SectionHome: View {
                         Spacer()
                         Menu {
                             Button("Rechercher un lieu") { model.showSearch = true }
+                            Button("Ma position") { Task { await model.useCurrentLocation() } }
                             Button("Choisir sur la carte") { model.showMap = true }
                         } label: {
                             Label("Modifier", systemImage: "chevron.down")
@@ -76,22 +77,41 @@ struct SectionHome: View {
 
     private var locationCard: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Label(model.place?.name ?? "Choisis un lieu", systemImage: "mappin.circle.fill")
+            Label("Choisis un lieu", systemImage: "mappin.circle.fill")
                 .font(.title3.bold())
                 .symbolRenderingMode(.hierarchical)
-            Text(model.place == nil ? "Ton choix s’appliquera aux quatre onglets." : "Lieu partagé entre les quatre onglets. Analyse à venir.")
+            Text("Ton choix s’appliquera aux quatre onglets.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+            // Barre de recherche, puis deux petits boutons : position de l'appareil et carte.
             Button { model.showSearch = true } label: {
-                Label("Rechercher un lieu", systemImage: "magnifyingglass")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .foregroundStyle(.white)
-                    .background(Color.ocean, in: RoundedRectangle(cornerRadius: 14))
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                    Text("Ville, adresse ou pays").foregroundStyle(.secondary)
+                    Spacer()
+                }
+                .font(.body)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
             }
-            Button { model.showMap = true } label: {
-                Label("Choisir sur la carte", systemImage: "map")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(Color.sky.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityLabel("Rechercher un lieu")
+            HStack(spacing: 10) {
+                Button { Task { await model.useCurrentLocation() } } label: {
+                    Label(model.locating ? "Localisation…" : "Ma position", systemImage: "location.fill")
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(Color.sky.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
+                }
+                .disabled(model.locating)
+                Button { model.showMap = true } label: {
+                    Label("Carte", systemImage: "map")
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(Color.sky.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            if let message = model.locationMessage {
+                Text(message).font(.footnote).foregroundStyle(.red)
             }
         }
         .font(.headline)

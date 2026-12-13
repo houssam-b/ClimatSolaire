@@ -54,6 +54,9 @@ struct FireView: View {
             .id(pickerID)
             .onChange(of: model.start) { old, new in closeIfDayChanged(old, new) }
             .onChange(of: model.end) { old, new in closeIfDayChanged(old, new) }
+            if let error = model.periodError {
+                Text(error).font(.footnote).foregroundStyle(.red)
+            }
             Picker("Rayon", selection: $model.radiusKm) {
                 ForEach(FireViewModel.radii, id: \.self) { Text("\(Int($0)) km").tag($0) }
             }
@@ -65,6 +68,7 @@ struct FireView: View {
                     .frame(maxWidth: .infinity, minHeight: 36)
             }
             .buttonStyle(.borderedProminent)
+            .disabled(model.periodError != nil)
         }
         .padding(18)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
@@ -84,12 +88,14 @@ struct FireView: View {
             Text(message)
             Button("Réessayer") { Task { await model.load(for: place) } }
                 .buttonStyle(.borderedProminent)
-            Button("Changer de clé", role: .destructive) { model.forgetKey() }
+            if model.keyRejected {
+                Button("Changer de clé", role: .destructive) { model.forgetKey() }
+            }
         case .ready(let all):
             let result = model.visible(all)
             confidencePicker
             summary(result.summary)
-            if result.summary.count > 0 { histogram(result.detections) }
+            if result.summary.count > 0 { histogram(result.daily) }
             map(result)
             sources
         }
@@ -105,12 +111,11 @@ struct FireView: View {
         }
     }
 
-    private func histogram(_ detections: [FireDetection]) -> some View {
-        let days = FireCalculator.dailyCounts(detections)
-        return VStack(alignment: .leading, spacing: 10) {
+    private func histogram(_ days: [DailyCount]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
             Label("Détections par jour", systemImage: "chart.bar.fill").font(.headline)
             Chart(days) { day in
-                BarMark(x: .value("Jour", FireCalculator.date(day.day) ?? Date(), unit: .day),
+                BarMark(x: .value("Jour", day.date, unit: .day),
                         y: .value("Détections", day.count))
                     .foregroundStyle(Color.red.gradient)
             }

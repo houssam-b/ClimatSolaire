@@ -17,7 +17,7 @@ struct ClimateView: View {
                 Button("Réessayer") { Task { await model.retry() } }
                     .buttonStyle(.borderedProminent)
             case .loaded(let years, let comparison):
-                if model.fromCache { CacheNotice() }    
+                if model.fromCache { CacheNotice() }
                 summary(comparison)
                 Picker("Affichage", selection: $showCards) {
                     Label("Graphique", systemImage: "chart.xyaxis.line").tag(false)
@@ -45,7 +45,7 @@ struct ClimateView: View {
                 .sign(strategy: .always(includingZero: false))) + " °C")
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .minimumScaleFactor(0.7)
-            Text("La moyenne passe de \(degrees(result.firstMean)) à \(degrees(result.lastMean)).")
+            Text(answer(result))
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
             Divider()
@@ -153,6 +153,15 @@ struct ClimateView: View {
                 }
             }
         }
+    }
+
+    // La réponse en une phrase à la question « de combien ? » demandée par le sujet.
+    private func answer(_ result: ClimateComparison) -> String {
+        let first = String(result.firstPeriod.lowerBound) + "–" + String(result.firstPeriod.upperBound)
+        let last = String(result.lastPeriod.lowerBound) + "–" + String(result.lastPeriod.upperBound)
+        let verb = result.change >= 0 ? "s’est réchauffé" : "s’est refroidi"
+        return "\(place.name) \(verb) de \(degrees(abs(result.change))) entre \(first) et \(last) "
+            + "(moyenne de \(degrees(result.firstMean)) puis \(degrees(result.lastMean)))."
     }
 
     private func degrees(_ value: Double) -> String {

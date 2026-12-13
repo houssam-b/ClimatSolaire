@@ -19,6 +19,7 @@ final class FireViewModel {
     var radiusKm = 50.0
     var confidence = FireConfidence.all   // filtre appliqué au résultat, sans nouvelle requête
     private(set) var state = State.idle
+    private(set) var keyRejected = false   // pour proposer « Changer de clé » seulement dans ce cas
     private var request = UUID()
     private let service: FIRMSService
 
@@ -59,9 +60,10 @@ final class FireViewModel {
 
     func load(for place: Place) async {
         guard let key = KeychainStore.read() else { hasKey = false; return }
-        if let periodError { state = .failed(periodError); return }
+        guard periodError == nil else { return }   // l'erreur de période s'affiche sous les dates
         let id = UUID()
         request = id
+        keyRejected = false
         state = .loading
         do {
             let result = try await service.detections(key: key, around: place.coordinate, radiusKm: radiusKm,
@@ -74,6 +76,7 @@ final class FireViewModel {
             if Task.isCancelled {
                 state = .idle
             } else if case FireError.invalidKey = error {
+                keyRejected = true
                 state = .failed("Clé FIRMS refusée. Vérifie-la ou saisis-en une autre.")
             } else {
                 state = .failed("Impossible de charger les feux. Vérifie ta connexion.")

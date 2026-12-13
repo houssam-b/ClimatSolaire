@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3BB16F0830CF57350019AFC1 /* Orleans.gpx in Resources */ = {isa = PBXBuildFile; fileRef = 3BB16F0730CF57350019AFC1 /* Orleans.gpx */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3B46BE7730CD0C2700AD9150 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3BB16F0730CF57350019AFC1 /* Orleans.gpx */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Orleans.gpx; sourceTree = "<group>"; };
+		3BB16F0930CF576E0019AFC1 /* Orleans.gpx */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Orleans.gpx; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAA18 /* ClimatSolaireUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ClimatSolaireUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAAAAAAAAAAAAAAAAAAAAA26 /* ClimatSolaireTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ClimatSolaireTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAAAAAAAAAAAAAAAAAAAAAA7 /* ClimatSolaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = ClimatSolaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -61,6 +67,8 @@
 		AAAAAAAAAAAAAAAAAAAAAAA3 = {
 			isa = PBXGroup;
 			children = (
+				3BB16F0730CF57350019AFC1 /* Orleans.gpx */,
+				3BB16F0930CF576E0019AFC1 /* Orleans.gpx */,
 				AAAAAAAAAAAAAAAAAAAAAAA6 /* ClimatSolaire */,
 				AAAAAAAAAAAAAAAAAAAAAA25 /* ClimatSolaireTests */,
 				AAAAAAAAAAAAAAAAAAAAAA17 /* ClimatSolaireUITests */,
@@ -173,6 +181,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3BB16F0830CF57350019AFC1 /* Orleans.gpx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,6 +255,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Ta position permet de choisir automatiquement ton lieu pour le climat, le solaire et les feux.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = fr.houssamwail.ClimatSolaire;
@@ -259,6 +269,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Ta position permet de choisir automatiquement ton lieu pour le climat, le solaire et les feux.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = fr.houssamwail.ClimatSolaire;

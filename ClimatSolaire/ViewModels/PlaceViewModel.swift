@@ -20,6 +20,9 @@ final class PlaceViewModel {
     private(set) var loading = false
     private(set) var message: String?
     private let service = NominatimService()
+    private let location = LocationService()
+    private(set) var locating = false
+    private(set) var locationMessage: String?
     private var task: Task<Void, Never>?
 
     func resetSearch() {
@@ -68,6 +71,26 @@ final class PlaceViewModel {
 
     func select(_ coordinate: CLLocationCoordinate2D) {
         select(Place(coordinate: coordinate))
+    }
+
+    // Ajout : position de l'appareil, demandée par le bouton « Ma position ».
+    func useCurrentLocation() async {
+        guard !locating else { return }
+        locating = true
+        locationMessage = nil
+        do {
+            let coordinate = try await location.currentCoordinate()
+            // Même position que le lieu déjà affiché : on le garde, avec son nom.
+            if place?.coordinate.latitude != coordinate.latitude
+                || place?.coordinate.longitude != coordinate.longitude {
+                select(coordinate)
+            }
+        } catch LocationService.LocationError.denied {
+            locationMessage = "Localisation refusée. Autorise-la dans Réglages ou choisis un lieu autrement."
+        } catch {
+            locationMessage = "Position introuvable. Réessaie ou choisis un lieu autrement."
+        }
+        locating = false
     }
 
     // Ajout : un point choisi sur la carte n'a que des coordonnées.

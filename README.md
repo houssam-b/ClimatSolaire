@@ -49,6 +49,7 @@ Aucune bibliothèque externe : uniquement les frameworks d’Apple.
 | Interface | SwiftUI (`@Observable`, `TabView`, `NavigationStack`) |
 | Graphiques | Swift Charts |
 | Cartes et suggestions de lieux | MapKit (`Map`, `MapReader`, `MapCircle`, `MKLocalSearchCompleter`) |
+| Position de l’appareil | Core Location (`CLLocationManager`) |
 | Réseau | `URLSession` avec `async/await` |
 | Lecture des réponses | `Codable` / `JSONDecoder` ; CSV de FIRMS découpé à la main |
 | Persistance | `UserDefaults` (favoris), trousseau Keychain (clé FIRMS) |
@@ -63,6 +64,10 @@ Aucune bibliothèque externe : uniquement les frameworks d’Apple.
 | [photovoltaique.info](https://www.photovoltaique.info/) | Tarif de rachat du surplus, valeur reportée dans le code | — |
 
 ## Choisir un lieu
+
+Trois façons de choisir un lieu : la barre de recherche, le bouton **Ma position** et le bouton **Carte**. Au lancement, aucun lieu n’est imposé : l’écran invite à en choisir un.
+
+**Ma position** utilise Core Location (précision au kilomètre, une seule mesure), après autorisation de l’utilisateur. La demande est déclarée dans l’Info.plist (`NSLocationWhenInUseUsageDescription`). En cas de refus, un message explique comment l’autoriser dans Réglages, et les autres moyens restent disponibles. Dans le simulateur, la position se règle avec le menu Features → Location.
 
 On saisit une ville, une adresse ou un pays. Pendant la frappe, des suggestions viennent de MapKit (Apple Plans) : Nominatim n’est donc pas interrogé à chaque lettre. Le bouton « Rechercher » interroge Nominatim et affiche la liste des lieux correspondants. Un appui long sur la carte permet aussi de choisir un point : ses coordonnées s’affichent d’abord, puis le nom de sa ville dès que l’API `reverse` de Nominatim l’a trouvé (voir Favoris).
 

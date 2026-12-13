@@ -38,12 +38,15 @@ struct DailyCount: Identifiable, Equatable {
     let day: String
     let count: Int
     var id: String { day }
+    var date: Date { FireCalculator.date(day) ?? Date() }
 }
 
 struct FireResult {
     let detections: [FireDetection]
     let summary: FireSummary
     let box: BoundingBox
+    // Nombre de détections par jour, pour l'histogramme (calculé ici et non dans la vue).
+    var daily: [DailyCount] { FireCalculator.dailyCounts(detections) }
 }
 
 // Fonctions pures : ni réseau, ni interface.
