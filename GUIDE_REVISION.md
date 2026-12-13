@@ -95,3 +95,11 @@ On soustrait la moyenne ancienne de la moyenne récente. À Paris, 11,633 − 10
 [ClimateViewModel.swift](ClimatSolaire/ViewModels/ClimateViewModel.swift) reçoit un lieu, demande ses températures au service NASA et les donne au calculateur. Il prépare quatre états pour l’écran : attente d’un lieu, chargement, résultats ou erreur.
 
 Si on passe de Paris à Lyon, chaque demande a son propre identifiant. Seule la dernière peut modifier le résultat. En cas d’erreur, `retry()` relance la demande pour le lieu mémorisé. [Les tests](ClimatSolaireTests/ClimateViewModelTests.swift) simulent ces situations sans Internet.
+
+## Cache NASA et graphique interactif
+
+Dans ClimateView, la courbe bleue relie les températures. AreaMark colore la zone dessous. Un appui ou un glissement change selectedYear. RuleMark trace la verticale, PointMark indique la mesure et annotation affiche l’année et la température. Les axes couvrent les années de la série. La carte compare les deux périodes sans arrondir les données avant le calcul.
+
+Le service partagé NASAPowerService.shared garde jusqu’à 50 réponses en mémoire dans NSCache. La clé est l’URL complète, donc Paris et Lyon, deux périodes ou deux paramètres restent distincts. La fonction monthly vérifie le statut HTTP et décode la réponse avant de la stocker. Si la même URL revient, elle réutilise le JSON et renvoie fromCache à true. Le ViewModel transmet ce témoin à CacheNotice qui indique le cache pendant 1,5 seconde. Le système peut vider cette mémoire. Elle disparaît à la fermeture du processus.
+
+Pour réviser, suivre les quatre appels de PowerCacheTests. Le deuxième réutilise le premier. Les deux autres changent le lieu ou le paramètre, soit trois appels réseau simulés pour quatre demandes.

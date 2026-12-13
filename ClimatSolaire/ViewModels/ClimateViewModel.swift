@@ -13,18 +13,22 @@ final class ClimateViewModel {
     private(set) var state: State = .idle
     private var selectedPlace: Place?
     private var latestRequest = UUID()
-    private let fetch: (Place) async throws -> [AnnualTemperature]
+    private(set) var fromCache = false
+    private let fetch: (Place) async throws -> PowerResult<[AnnualTemperature]>
 
-    init(fetch: @escaping (Place) async throws -> [AnnualTemperature] = { place in
-        try await NASAPowerService().annualTemperatures(at: place.coordinate)
-    }) {
-        self.fetch = fetch
+    init() {
+        fetch = { try await NASAPowerService.shared.climate(at: $0.coordinate) }
+    }
+
+    init(fetch: @escaping (Place) async throws -> [AnnualTemperature]) {
+        self.fetch = { PowerResult(value: try await fetch($0), fromCache: false) }
     }
 
     func load(for place: Place?) async {
         let request = UUID()
         latestRequest = request
         selectedPlace = place
+        fromCache = false
 
         guard let place else {
             state = .idle
@@ -33,10 +37,12 @@ final class ClimateViewModel {
 
         state = .loading
         do {
-            let temperatures = try await fetch(place)
+            let response = try await fetch(place)
+            let temperatures = response.value
             let comparison = try ClimateCalculator.compare(temperatures)
             // Une réponse tardive de Paris ne doit pas remplacer celle de Lyon.
             guard request == latestRequest else { return }
+            fromCache = response.fromCache
             state = Task.isCancelled ? .idle : .loaded(temperatures, comparison)
         } catch {
             guard request == latestRequest else { return }

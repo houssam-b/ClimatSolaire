@@ -16,6 +16,7 @@ struct ClimateView: View {
                 Button("Réessayer") { Task { await model.retry() } }
                     .buttonStyle(.borderedProminent)
             case .loaded(let years, let comparison):
+                if model.fromCache { CacheNotice() }
                 summary(comparison)
                 graph(years)
                 Link("Source : NASA POWER · T2M",
