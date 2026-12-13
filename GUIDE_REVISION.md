@@ -87,3 +87,9 @@ Appuie sur **⌘U** et ouvre [ClimateDataTests.swift](ClimatSolaireTests/Climate
 [ClimateCalculator.swift](ClimatSolaire/Utilities/ClimateCalculator.swift) reçoit les températures dans l’ordre. Il vérifie qu’il y a au moins 20 années consécutives pour comparer deux périodes distinctes. `prefix(10)` prend les dix premières années et `suffix(10)` les dix dernières. Pour chaque groupe, `reduce` additionne les températures, puis on divise par 10.
 
 On soustrait la moyenne ancienne de la moyenne récente. À Paris, 11,633 − 10,030 = **+1,603 °C**. Un résultat négatif indique un refroidissement. On arrondira seulement à l’affichage. [Les tests](ClimatSolaireTests/ClimateCalculatorTests.swift) vérifient aussi les séries incomplètes.
+
+## Qui coordonne le climat ?
+
+[ClimateViewModel.swift](ClimatSolaire/ViewModels/ClimateViewModel.swift) reçoit un lieu, demande ses températures au service NASA et les donne au calculateur. Il prépare quatre états pour le futur écran : attente d’un lieu, chargement, résultats ou erreur.
+
+Si on passe de Paris à Lyon, chaque demande a son propre identifiant. Seule la dernière peut modifier le résultat. En cas d’erreur, `retry()` relance la demande pour le lieu mémorisé. [Les tests](ClimatSolaireTests/ClimateViewModelTests.swift) simulent ces situations sans Internet.
