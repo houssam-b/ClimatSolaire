@@ -17,7 +17,7 @@ struct ClimateView: View {
                 Button("Réessayer") { Task { await model.retry() } }
                     .buttonStyle(.borderedProminent)
             case .loaded(let years, let comparison):
-                if model.fromCache { CacheNotice() }
+                if model.fromCache { CacheNotice() }    
                 summary(comparison)
                 Picker("Affichage", selection: $showCards) {
                     Label("Graphique", systemImage: "chart.xyaxis.line").tag(false)

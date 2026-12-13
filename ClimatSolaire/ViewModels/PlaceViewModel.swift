@@ -70,6 +70,15 @@ final class PlaceViewModel {
         select(Place(coordinate: coordinate))
     }
 
+    // Ajout : un point choisi sur la carte n'a que des coordonnées.
+    // Dès que sa ville est connue (API reverse de Nominatim), on l'affiche à la place.
+    func nameMapPoint(_ city: City, at coordinate: CLLocationCoordinate2D) {
+        guard let place, place.label == nil, place.shortName == nil,
+              place.coordinate.latitude == coordinate.latitude,
+              place.coordinate.longitude == coordinate.longitude else { return }
+        self.place = Place(coordinate: coordinate, shortName: city.name)
+    }
+
     func select(_ choice: Place) {
         place = choice
         showSearch = false

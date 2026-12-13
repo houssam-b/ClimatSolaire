@@ -64,7 +64,7 @@ Aucune bibliothèque externe : uniquement les frameworks d’Apple.
 
 ## Choisir un lieu
 
-On saisit une ville, une adresse ou un pays. Pendant la frappe, des suggestions viennent de MapKit (Apple Plans) : Nominatim n’est donc pas interrogé à chaque lettre. Le bouton « Rechercher » interroge Nominatim et affiche la liste des lieux correspondants. Un appui long sur la carte permet aussi de choisir un point.
+On saisit une ville, une adresse ou un pays. Pendant la frappe, des suggestions viennent de MapKit (Apple Plans) : Nominatim n’est donc pas interrogé à chaque lettre. Le bouton « Rechercher » interroge Nominatim et affiche la liste des lieux correspondants. Un appui long sur la carte permet aussi de choisir un point : ses coordonnées s’affichent d’abord, puis le nom de sa ville dès que l’API `reverse` de Nominatim l’a trouvé (voir Favoris).
 
 ### Favoris
 

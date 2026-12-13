@@ -22,8 +22,15 @@ struct MainTabView: View {
             PlaceSearchView(model: model)
         }
         .sheet(isPresented: $favorites.showList) { FavoritesView(favorites: favorites, model: model) }
-        // Chaque nouveau lieu est rattaché à sa ville OpenStreetMap, pour reconnaître les favoris.
-        .task(id: model.place?.locationKey) { await favorites.update(for: model.place) }
+        // Chaque nouveau lieu est rattaché à sa ville OpenStreetMap : cela sert à reconnaître
+        // les favoris et à nommer un point choisi sur la carte (au lieu d'afficher ses coordonnées).
+        .task(id: model.place?.locationKey) {
+            let place = model.place
+            await favorites.update(for: place)
+            if let place, let city = favorites.current {
+                model.nameMapPoint(city, at: place.coordinate)
+            }
+        }
     }
 
     // Bouton « hamburger » vers les favoris, et étoile pour ajouter ou retirer le lieu choisi.
