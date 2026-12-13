@@ -9,12 +9,13 @@ struct SectionHome: View {
     let section: SectionInfo
     let model: PlaceViewModel
     let solar: SolarViewModel
+    let cost: CostViewModel
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                if let place = model.place, section == .climate || section == .solar {
+                if let place = model.place, section != .fire {
                     HStack {
                         Label(place.name, systemImage: "mappin.circle.fill")
                             .symbolRenderingMode(.multicolor)
@@ -30,10 +31,10 @@ struct SectionHome: View {
                                 .background(Color.sky.opacity(0.18), in: Capsule())
                         }
                     }
-                    if section == .climate {
-                        ClimateView(place: place).id(place.locationKey)
-                    } else {
-                        SolarView(place: place, model: solar).id(place.locationKey)
+                    switch section {
+                    case .climate: ClimateView(place: place).id(place.locationKey)
+                    case .solar: SolarView(place: place, model: solar).id(place.locationKey)
+                    default: CostView(place: place, solar: solar, model: cost).id(place.locationKey)
                     }
                 } else {
                     overview

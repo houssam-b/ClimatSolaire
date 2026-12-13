@@ -3,12 +3,13 @@ import SwiftUI
 struct MainTabView: View {
     @Bindable var model: PlaceViewModel
     @State private var solar = SolarViewModel()
+    @State private var cost = CostViewModel()
 
     var body: some View {
         TabView {
             ForEach(SectionInfo.allCases, id: \.self) { section in
                 NavigationStack {
-                    SectionHome(section: section, model: model, solar: solar)
+                    SectionHome(section: section, model: model, solar: solar, cost: cost)
                         .navigationTitle(section.rawValue)
                 }.tabItem { Label(section.rawValue, systemImage: section.icon) }
             }
