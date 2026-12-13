@@ -55,7 +55,7 @@ Elle garde le lieu choisi et ferme la recherche ou la carte. Grâce à `@Observa
 
 [SectionHome.swift](ClimatSolaire/Views/SectionHome.swift) affiche l’accueil tant qu’on n’a choisi aucun lieu. Une fois le lieu choisi, [ClimateView.swift](ClimatSolaire/Views/ClimateView.swift) demande au ViewModel de charger les températures avec `.task`.
 
-Le `switch` choisit ce que l’on voit selon l’état du chargement. En cas d’erreur, « Réessayer » relance la demande. Quand les données arrivent, `summary` affiche l’écart entre deux périodes de dix ans et `graph` trace toutes les années. Touche la courbe pour lire une température. Le menu « Modifier » permet de changer de lieu.
+Le `switch` choisit ce que l’on voit selon l’état du chargement. En cas d’erreur, « Réessayer » relance la demande. Quand les données arrivent, `summary` affiche l’écart entre deux périodes de dix ans et `graph` trace toutes les années. Touche ou parcours la courbe pour lire une année et sa température dans la bulle. La ligne verticale indique le point choisi. Le menu « Modifier » permet de changer de lieu.
 
 ### Exemple avec Paris
 

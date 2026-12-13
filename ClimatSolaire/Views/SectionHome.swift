@@ -16,11 +16,17 @@ struct SectionHome: View {
                 if section == .climate, let place = model.place {
                     HStack {
                         Label(place.name, systemImage: "mappin.circle.fill")
+                            .symbolRenderingMode(.multicolor)
                             .font(.headline)
                         Spacer()
-                        Menu("Modifier") {
+                        Menu {
                             Button("Rechercher un lieu") { model.showSearch = true }
                             Button("Choisir sur la carte") { model.showMap = true }
+                        } label: {
+                            Label("Modifier", systemImage: "chevron.down")
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 12).padding(.vertical, 8)
+                                .background(Color.sky.opacity(0.18), in: Capsule())
                         }
                     }
                     ClimateView(place: place)

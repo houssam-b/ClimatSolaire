@@ -27,59 +27,101 @@ struct ClimateView: View {
     }
 
     private func summary(_ result: ClimateComparison) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Évolution de la température")
-                .font(.headline)
-            Text(result.change.formatted(.number.precision(.fractionLength(2)).sign(strategy: .always(includingZero: false))) + " °C")
-                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-            Text("La moyenne est passée de \(degrees(result.firstMean)) à \(degrees(result.lastMean)) entre les deux périodes.")
+        VStack(spacing: 10) {
+            Label("Évolution de la température", systemImage: "thermometer.medium")
+                .font(.subheadline.bold())
+            Text(result.change.formatted(.number.precision(.fractionLength(2))
+                .sign(strategy: .always(includingZero: false))) + " °C")
+                .font(.system(size: 44, weight: .bold, design: .rounded))
+                .minimumScaleFactor(0.7)
+            Text("La moyenne passe de \(degrees(result.firstMean)) à \(degrees(result.lastMean)).")
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
             Divider()
-            period(result.firstPeriod, result.firstMean)
-            period(result.lastPeriod, result.lastMean)
+            HStack {
+                period(result.firstPeriod, result.firstMean)
+                Image(systemName: "arrow.right").foregroundStyle(.secondary)
+                period(result.lastPeriod, result.lastMean)
+            }
         }
-        .padding(20)
-        .background(Color.sky.opacity(0.28), in: RoundedRectangle(cornerRadius: 22))
+        .padding(18)
+        .background(LinearGradient(colors: [.sky.opacity(0.55), .sky.opacity(0.13)],
+                                    startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: RoundedRectangle(cornerRadius: 24))
     }
 
     private func period(_ years: ClosedRange<Int>, _ mean: Double) -> some View {
-        HStack {
-            Text("\(years.lowerBound, format: .number.grouping(.never)) – \(years.upperBound, format: .number.grouping(.never))")
-            Spacer()
-            Text(degrees(mean)).bold()
+        VStack(spacing: 4) {
+            Text(String(years.lowerBound) + " – " + String(years.upperBound))
+                .font(.caption.weight(.medium))
+            Text(degrees(mean)).font(.headline)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func graph(_ years: [AnnualTemperature]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Moyennes annuelles (°C)").font(.headline)
-            if let point = years.first(where: { $0.year == selectedYear }) {
-                Text(String(point.year) + " · " + degrees(point.celsius)).bold()
-            } else {
-                Text("Touche la courbe pour lire une année.")
-                    .foregroundStyle(.secondary)
-            }
-            Chart(years) { point in
-                LineMark(x: .value("Année", point.year), y: .value("°C", point.celsius))
-                    .foregroundStyle(Color.blue)
-                if point.year == selectedYear {
+        // La série validée par le calculateur est chronologique et complète.
+        let start = years[0].year
+        let end = years[years.count - 1].year
+        let bottom = (years.map(\.celsius).min() ?? 0).rounded(.down) - 0.5
+        let top = (years.map(\.celsius).max() ?? 0).rounded(.up) + 0.5
+        let ticks = [start, start + (end-start)/3, start + 2*(end-start)/3, end]
+
+        return VStack(alignment: .leading, spacing: 10) {
+            Label("Moyennes annuelles (°C)", systemImage: "chart.xyaxis.line")
+                .font(.headline)
+            Text("Touche la courbe ou glisse pour lire une année.")
+                .font(.footnote).foregroundStyle(.secondary)
+            Chart {
+                ForEach(years) { point in
+                    AreaMark(x: .value("Année", point.year),
+                             yStart: .value("Base", bottom), yEnd: .value("°C", point.celsius))
+                        .foregroundStyle(LinearGradient(colors: [.sky.opacity(0.6), .sky.opacity(0.03)],
+                                                        startPoint: .top, endPoint: .bottom))
+                        .accessibilityHidden(true)
+                    LineMark(x: .value("Année", point.year), y: .value("°C", point.celsius))
+                        .foregroundStyle(Color.blue)
+                }
+                if let point = years.first(where: { $0.year == selectedYear }) {
+                    RuleMark(x: .value("Année", point.year))
+                        .foregroundStyle(Color.blue.opacity(0.6))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                        .annotation(position: .top, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                            Text(String(point.year) + " · " + degrees(point.celsius))
+                                .font(.caption.bold()).foregroundStyle(.white)
+                                .padding(.horizontal, 10).padding(.vertical, 5)
+                                .background(Color.ocean, in: Capsule())
+                        }
                     PointMark(x: .value("Année", point.year), y: .value("°C", point.celsius))
+                        .foregroundStyle(Color.blue)
                 }
             }
-            .chartXScale(domain: .automatic(includesZero: false))
-            .chartYScale(domain: .automatic(includesZero: false))
+            .chartXScale(domain: start...end)
+            .chartYScale(domain: bottom...top)
             .chartXAxis {
-                AxisMarks(values: .automatic(desiredCount: 4)) {
-                    AxisValueLabel(format: Decimal.FormatStyle.number.grouping(.never))
+                AxisMarks(values: ticks) { value in
+                    if let year = value.as(Int.self) {
+                        AxisValueLabel(centered: false, anchor: year == start ? .topLeading : year == end ? .topTrailing : .top) {
+                            Text(String(year))
+                        }
+                    }
                 }
             }
             .chartXSelection(value: $selectedYear)
-            .frame(height: 180)
+            .chartGesture { proxy in
+                DragGesture(minimumDistance: 0)
+                    .onChanged { gesture in
+                        proxy.selectXValue(at: gesture.location.x)
+                    }
+            }
+            .frame(height: 165)
+            .padding(.top, 30)
         }
-        .padding(20)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
+        .padding(18)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
     }
 
     private func degrees(_ value: Double) -> String {
-        value.formatted(.number.precision(.fractionLength(2))) + " °C"
+        value.formatted(.number.precision(.fractionLength(2))) + " °C"
     }
 }
