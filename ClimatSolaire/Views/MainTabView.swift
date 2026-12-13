@@ -5,6 +5,7 @@ struct MainTabView: View {
     @State private var solar = SolarViewModel()
     @State private var cost = CostViewModel()
     @State private var fire = FireViewModel()
+    @State private var favorites = FavoritesViewModel()
 
     var body: some View {
         TabView {
@@ -12,12 +13,39 @@ struct MainTabView: View {
                 NavigationStack {
                     SectionHome(section: section, model: model, solar: solar, cost: cost, fire: fire)
                         .navigationTitle(section.rawValue)
+                        .toolbar { favoritesButtons }
                 }.tabItem { Label(section.rawValue, systemImage: section.icon) }
             }
         }
         .sheet(isPresented: $model.showMap) { PlaceMap(model: model) }
         .sheet(isPresented: $model.showSearch, onDismiss: model.resetSearch) {
             PlaceSearchView(model: model)
+        }
+        .sheet(isPresented: $favorites.showList) { FavoritesView(favorites: favorites, model: model) }
+        // Chaque nouveau lieu est rattaché à sa ville OpenStreetMap, pour reconnaître les favoris.
+        .task(id: model.place?.locationKey) { await favorites.update(for: model.place) }
+    }
+
+    // Bouton « hamburger » vers les favoris, et étoile pour ajouter ou retirer le lieu choisi.
+    @ToolbarContentBuilder
+    private var favoritesButtons: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button { favorites.showList = true } label: {
+                Image(systemName: "line.3.horizontal")
+            }
+            .accessibilityLabel("Favoris")
+        }
+        if model.place != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                let saved = favorites.isCurrentFavorite
+                Button {
+                    saved ? favorites.removeCurrent() : favorites.addCurrent()
+                } label: {
+                    Image(systemName: saved ? "star.fill" : "star")
+                }
+                .disabled(favorites.current == nil)   // ville pas encore reconnue
+                .accessibilityLabel(saved ? "Retirer des favoris" : "Ajouter aux favoris")
+            }
         }
     }
 }

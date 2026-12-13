@@ -14,6 +14,12 @@ L’onglet Feux nécessite une clé gratuite NASA FIRMS (MAP_KEY, à demander su
 
 Saisir une ville, une adresse ou un pays. Les suggestions utilisent MapKit. La validation manuelle interroge Nominatim (OpenStreetMap). Un appui long sur la carte permet aussi de sélectionner un point.
 
+## Favoris
+
+Le bouton ☰ en haut à gauche ouvre l’écran des favoris : toucher un lieu le choisit pour les quatre onglets, glisser vers la gauche (ou « Modifier ») le supprime. L’étoile en haut à droite ajoute ou retire le lieu affiché. La liste est encodée en JSON et gardée dans `UserDefaults`, donc retrouvée au prochain lancement.
+
+Un lieu peut venir des suggestions Apple, de Nominatim ou d’un appui long : les coordonnées et les noms diffèrent légèrement. Pour reconnaître une même ville, chaque lieu choisi est envoyé à l’API `reverse` de Nominatim (`zoom=10`, niveau de la ville), qui renvoie l’identifiant OpenStreetMap de la ville (par exemple `relation/76469` pour Marseille). Deux favoris sont la même ville si et seulement s’ils ont le même identifiant. Cette requête respecte la limite d’une requête par seconde du service de recherche.
+
 ## Climat
 
 [POWER, service mensuel de la NASA](https://power.larc.nasa.gov/docs/services/api/temporal/monthly/) fournit les températures à deux mètres du sol (`T2M`). Swift Charts affiche les moyennes annuelles de 1981 à la dernière année complète. Toucher la courbe pour consulter une année.
