@@ -1,6 +1,6 @@
 # Climat et énergie solaire
 
-Application iPhone en SwiftUI. Les onglets Climat, Solaire et Rentabilité utilisent le même lieu. Feux reste à intégrer.
+Application iPhone en SwiftUI. Les quatre onglets (Climat, Solaire, Rentabilité, Feux) utilisent le même lieu.
 
 ## Lancer le projet
 
@@ -8,7 +8,7 @@ Application iPhone en SwiftUI. Les onglets Climat, Solaire et Rentabilité utili
 2. Choisir le schéma `ClimatSolaire` et un simulateur iPhone sous iOS 17 ou plus.
 3. Utiliser **⌘R** pour lancer l’application et **⌘U** pour exécuter les tests.
 
-Les fonctionnalités actuelles ne nécessitent aucune clé API. La recherche et les premiers chargements des données nécessitent Internet.
+L’onglet Feux nécessite une clé gratuite NASA FIRMS (MAP_KEY, à demander sur https://firms.modaps.eosdis.nasa.gov/api/map_key/). Elle n’est pas dans le dépôt : on la colle une fois dans l’onglet Feux, et l’application la range dans le trousseau (Keychain) de l’appareil. Le bouton « Changer de clé FIRMS » permet de la remplacer. Les autres onglets ne demandent aucune clé. La recherche et les premiers chargements des données nécessitent Internet.
 
 ## Choisir un lieu
 
@@ -43,6 +43,14 @@ Hypothèses (fichier `Utilities/SolarCostDefaults.swift`) :
 - Autoconsommation par défaut : 50 % (réglable).
 - Hausse du prix de l’électricité : 2 % par an par défaut (réglable de 0 à 8 %).
 - Perte de production des panneaux : 0,5 % par an. Horizon : 25 ans.
+
+## Feux
+
+L’API « area » de [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/area/) renvoie en CSV les détections dans un rectangle ouest,sud,est,nord. Pour un rayon de N km : un degré de latitude vaut environ 111,32 km, et un degré de longitude 111,32 × cos(latitude) km (il rétrécit vers les pôles).
+
+Une requête couvre au plus 5 jours (l’API répond « Invalid day range. Expects [1..5]. » au-delà). La période choisie (3 mois maximum, pour rester loin du quota de 5 000 transactions par 10 minutes) est découpée en paquets de 5 jours, envoyés en parallèle avec un `TaskGroup`. On utilise le capteur VIIRS S-NPP (375 m) : l’API `data_availability` donne le dernier jour de l’archive `VIIRS_SNPP_SP` ; les jours jusqu’à cette date sont lus dans SP, les suivants dans `VIIRS_SNPP_NRT` (quasi temps réel).
+
+L’écran affiche le nombre de détections, le jour le plus actif, le feu le plus intense (puissance radiative FRP, en MW) et les points sur une carte MapKit (`MapCircle`, 2 000 points au plus pour garder une carte fluide). Une détection est un pixel chaud, pas un incendie : un même feu en produit souvent des dizaines.
 
 ## Tests et cache
 

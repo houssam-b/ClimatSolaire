@@ -4,12 +4,13 @@ struct MainTabView: View {
     @Bindable var model: PlaceViewModel
     @State private var solar = SolarViewModel()
     @State private var cost = CostViewModel()
+    @State private var fire = FireViewModel()
 
     var body: some View {
         TabView {
             ForEach(SectionInfo.allCases, id: \.self) { section in
                 NavigationStack {
-                    SectionHome(section: section, model: model, solar: solar, cost: cost)
+                    SectionHome(section: section, model: model, solar: solar, cost: cost, fire: fire)
                         .navigationTitle(section.rawValue)
                 }.tabItem { Label(section.rawValue, systemImage: section.icon) }
             }
