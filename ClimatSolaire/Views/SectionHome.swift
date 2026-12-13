@@ -8,12 +8,13 @@ extension Color {
 struct SectionHome: View {
     let section: SectionInfo
     let model: PlaceViewModel
+    let solar: SolarViewModel
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                if section == .climate, let place = model.place {
+                if let place = model.place, section == .climate || section == .solar {
                     HStack {
                         Label(place.name, systemImage: "mappin.circle.fill")
                             .symbolRenderingMode(.multicolor)
@@ -29,8 +30,11 @@ struct SectionHome: View {
                                 .background(Color.sky.opacity(0.18), in: Capsule())
                         }
                     }
-                    ClimateView(place: place)
-                        .id([place.coordinate.latitude, place.coordinate.longitude])
+                    if section == .climate {
+                        ClimateView(place: place).id(place.locationKey)
+                    } else {
+                        SolarView(place: place, model: solar).id(place.locationKey)
+                    }
                 } else {
                     overview
                     locationCard

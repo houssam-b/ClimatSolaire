@@ -2,7 +2,7 @@
 
 ## Où en est l’application ?
 
-On peut choisir un lieu et le retrouver dans les quatre onglets **Climat, Solaire, Rentabilité et Feux**. L’onglet Climat affiche les températures de la NASA. Les trois autres analyses restent à développer.
+On peut choisir un lieu et le retrouver dans les quatre onglets **Climat, Solaire, Rentabilité et Feux**. L’onglet Climat affiche les températures de la NASA. Solaire estime la production annuelle et mensuelle. Rentabilité et Feux restent à développer par Wail.
 
 ## Exemple avec Paris
 
@@ -120,3 +120,39 @@ Paris (48,8566 N, 2,3522 E), toit horizontal, 3 kWc. [NASA POWER](https://power.
 [SolarViewModel.swift](ClimatSolaire/ViewModels/SolarViewModel.swift) conserve séparément la puissance et la surface pour retrouver le texte en changeant de mode. Les valeurs initiales de 3 kWc et 15 m² sont des exemples équivalents. size accepte le point et la virgule, refuse les valeurs vides, négatives ou nulles. load passe par loading, puis ready ou failed. Un UUID empêche une vieille réponse de remplacer la nouvelle. La ressource météo reste en mémoire quand on modifie la taille.
 
 Pour Wail, production(for: place) retourne un SolarProduction avec peakKW, monthlyKWh et annualKWh. Si le lieu courant diffère des coordonnées chargées ou si la saisie est invalide, le résultat est nil. Ne jamais remplacer nil par une production nulle. Proposer alors de renseigner la partie solaire. Les tests SolarViewModelTests simulent une série de dix ans et vérifient que doubler la puissance double la production sans nouvel appel réseau.
+
+## Interface solaire et passage à Wail
+
+- MainTabView crée le SolarViewModel avec @State. Les onglets reçoivent la même instance via SectionHome. Dans la branche de l’onglet Rentabilité, utiliser solar.production(for: place) pour lire annualKWh et peakKW. La première visite de Solaire déclenche le chargement. Si l’utilisateur commence par Rentabilité, prévoir une invitation à ouvrir Solaire ou charger la ressource avec le même modèle.
+- SectionHome garde l’accueil quand aucun lieu n’est choisi. Sinon, le menu Modifier conserve les deux options de sélection. Le changement de coordonnées recrée la vue avec la nouvelle identité locationKey.
+- [SolarView.swift](ClimatSolaire/Views/SolarView.swift) affiche installation, puis l’état du chargement. Le Picker choisit la puissance ou la surface. Le champ est lié au texte du mode actif. Les valeurs sont recalculées dès la saisie. Le bouton OK masque le clavier.
+- summary affiche la somme annuelle. graph reçoit douze valeurs déjà calculées. Chaque BarMark représente un mois. Les initiales évitent le chevauchement sur petit écran et le volet Détail par mois affiche les noms entiers. assumptions indique la période, le modèle et la source. Une panne réseau propose Réessayer.
+- Démonstration : chercher Paris, ouvrir Solaire, comparer 3 kWc et 15 m². Avec les coordonnées de référence du test, on obtient environ 2 980 kWh/an dans les deux cas. Avec 6 kWc le total double. Essayer aussi une saisie vide puis 3,5. Changer de ville doit mettre à jour le graphique.
+
+## Reprendre sur Ubuntu avec Codex
+
+Décompresser l’archive, ouvrir le dossier contenant ce guide, puis demander à Codex :
+
+> Lis GUIDE_REVISION.md et le code du dossier ClimatSolaire. Explique-moi en français simple la partie de Houssam, un fichier à la fois, bloc par bloc dans l’ordre sans sauter les erreurs et les tests. Commence par le parcours de Paris depuis la sélection jusqu’au graphique Climat, puis fais Solaire. Attends que j’aie compris avant de continuer. Ne modifie pas les fichiers.
+
+Ubuntu permet la lecture du projet et la vérification des calculs avec les JSON locaux. La compilation de l’application iOS et les tests XCTest de ce projet nécessitent Xcode sur Mac. Pour les tests, ouvrir ClimatSolaire.xcodeproj, choisir un simulateur iPhone et utiliser ⌘U. Pour la démonstration utiliser ⌘R.
+
+### Vérifier les chiffres sous Ubuntu
+
+À la racine du dossier, exécuter `python3 Documentation/verifier_paris.py`. Aucune bibliothèque à installer si Python 3 est présent. Ce script refait les calculs à partir des trois fichiers JSON enregistrés. Pour Paris, attendre +1,603 °C et 2 979,95 kWh/an pour 3 kWc. Les résultats peuvent varier si une ville homonyme ou un autre point est choisi. Ce contrôle indépendant complète les tests Swift exécutés sous Xcode.
+
+### Ce qui a été testé sur le Mac
+
+Les 20 tests unitaires hors ligne couvrent le décodage, les services, le calcul climatique, les deux ViewModels, le cache et le solaire. Le test d’interface permanent vérifie le menu et la recherche. Un parcours en ligne séparé a testé Paris, le graphique Climat, le passage à Solaire, le passage en mode surface et l’ouverture du détail mensuel sur iPhone 16 simulé. Il reste hors des tests permanents afin que ⌘U ne dépende pas des serveurs NASA.
+
+### Questions à revoir avant la soutenance
+
+- Pourquoi comparer deux décennies ? Pour atténuer l’effet d’une année exceptionnelle. Le graphique conserve les 45 années.
+- Pourquoi deux services de recherche ? Les suggestions utilisent Apple Plans. La recherche validée respecte la limite de Nominatim.
+- Pourquoi multiplier le rayonnement par le nombre de jours ? L’unité fournie est une moyenne journalière, alors que le graphique montre une énergie mensuelle.
+- Pourquoi le prix de l’électricité ne figure-t-il pas dans le calcul solaire ? La production est une énergie en kWh. L’onglet Rentabilité de Wail la convertira en euros.
+- Comment distinguer un test d’une requête réelle ? Les tests injectent une réponse enregistrée. L’application interroge la NASA si la réponse validée manque dans le cache.
+
+### À transmettre à Wail
+
+Utiliser la version qui contient SolarView.swift et SolarViewModel.swift. Vérifier la branche et l’identité avant tout commit sur le Mac partagé. Les favoris persistants, la rentabilité, les feux et les tests associés restent à développer. Le README de rendu reste à actualiser en fin de projet. Le guide décrit l’état actuel de la partie de Houssam.
