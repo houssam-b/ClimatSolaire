@@ -5,6 +5,7 @@ struct ClimateView: View {
     let place: Place
     @State private var model = ClimateViewModel()
     @State private var selectedYear: Int?
+    @State private var showCards = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -18,7 +19,16 @@ struct ClimateView: View {
             case .loaded(let years, let comparison):
                 if model.fromCache { CacheNotice() }
                 summary(comparison)
-                graph(years)
+                Picker("Affichage", selection: $showCards) {
+                    Label("Graphique", systemImage: "chart.xyaxis.line").tag(false)
+                    Label("Cartes", systemImage: "square.grid.3x3").tag(true)
+                }
+                .pickerStyle(.segmented)
+                if showCards {
+                    cards(years, comparison)
+                } else {
+                    graph(years)
+                }
                 Link("Source : NASA POWER · T2M",
                      destination: URL(string: "https://power.larc.nasa.gov/")!)
                     .font(.footnote)
@@ -120,6 +130,29 @@ struct ClimateView: View {
         }
         .padding(18)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+    }
+
+    // Une carte par année ; le nombre de cartes par ligne s'adapte à la largeur de l'écran.
+    // Orange : plus chaud que la moyenne des dix premières années. Bleu : pas plus chaud.
+    private func cards(_ years: [AnnualTemperature], _ comparison: ClimateComparison) -> some View {
+        let reference = comparison.firstMean
+        let first = comparison.firstPeriod
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Orange : plus chaud que la moyenne \(String(first.lowerBound))–\(String(first.upperBound)) (\(degrees(reference))).")
+                .font(.footnote).foregroundStyle(.secondary)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 10)], spacing: 10) {
+                ForEach(years.reversed()) { point in
+                    VStack(spacing: 4) {
+                        Text(String(point.year)).font(.caption.weight(.semibold))
+                        Text(degrees(point.celsius)).font(.subheadline.bold()).monospacedDigit()
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background((point.celsius > reference ? Color.orange : Color.blue).opacity(0.18),
+                                in: RoundedRectangle(cornerRadius: 14))
+                }
+            }
+        }
     }
 
     private func degrees(_ value: Double) -> String {

@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import Charts
 
 struct FireView: View {
     let place: Place
@@ -84,11 +85,39 @@ struct FireView: View {
             Button("Réessayer") { Task { await model.load(for: place) } }
                 .buttonStyle(.borderedProminent)
             Button("Changer de clé", role: .destructive) { model.forgetKey() }
-        case .ready(let result):
+        case .ready(let all):
+            let result = model.visible(all)
+            confidencePicker
             summary(result.summary)
+            if result.summary.count > 0 { histogram(result.detections) }
             map(result)
             sources
         }
+    }
+
+    private var confidencePicker: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Niveau de confiance du satellite").font(.subheadline.weight(.semibold))
+            Picker("Confiance", selection: $model.confidence) {
+                ForEach(FireConfidence.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
+    private func histogram(_ detections: [FireDetection]) -> some View {
+        let days = FireCalculator.dailyCounts(detections)
+        return VStack(alignment: .leading, spacing: 10) {
+            Label("Détections par jour", systemImage: "chart.bar.fill").font(.headline)
+            Chart(days) { day in
+                BarMark(x: .value("Jour", FireCalculator.date(day.day) ?? Date(), unit: .day),
+                        y: .value("Détections", day.count))
+                    .foregroundStyle(Color.red.gradient)
+            }
+            .frame(height: 160)
+        }
+        .padding(18)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
     }
 
     private func summary(_ summary: FireSummary) -> some View {

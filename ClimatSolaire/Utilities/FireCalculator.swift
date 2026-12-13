@@ -19,6 +19,27 @@ struct FireSummary: Equatable {
     let strongest: FireDetection?
 }
 
+// Niveau de confiance VIIRS : l (faible), n (nominale), h (haute).
+enum FireConfidence: String, CaseIterable {
+    case all = "Toutes"
+    case nominal = "Nominale +"
+    case high = "Haute"
+
+    func accepts(_ code: String) -> Bool {
+        switch self {
+        case .all: true
+        case .nominal: code.lowercased() != "l"
+        case .high: code.lowercased() == "h"
+        }
+    }
+}
+
+struct DailyCount: Identifiable, Equatable {
+    let day: String
+    let count: Int
+    var id: String { day }
+}
+
 struct FireResult {
     let detections: [FireDetection]
     let summary: FireSummary
@@ -70,6 +91,18 @@ enum FireCalculator {
         return FireSummary(count: detections.count, busiestDay: busiest?.key,
                            busiestCount: busiest?.value ?? 0,
                            strongest: detections.max { $0.frp < $1.frp })
+    }
+
+    static func filter(_ result: FireResult, confidence: FireConfidence) -> FireResult {
+        let kept = result.detections.filter { confidence.accepts($0.confidence) }
+        return FireResult(detections: kept, summary: summarize(kept), box: result.box)
+    }
+
+    // Nombre de détections par jour, dans l'ordre chronologique (pour l'histogramme).
+    static func dailyCounts(_ detections: [FireDetection]) -> [DailyCount] {
+        Dictionary(grouping: detections, by: \.day)
+            .map { DailyCount(day: $0.key, count: $0.value.count) }
+            .sorted { $0.day < $1.day }
     }
 
     // Jour choisi par l'utilisateur (dans son fuseau) → "2026-08-12".

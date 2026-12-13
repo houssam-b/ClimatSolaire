@@ -17,6 +17,7 @@ final class FireViewModel {
     var start: Date
     var end: Date
     var radiusKm = 50.0
+    var confidence = FireConfidence.all   // filtre appliqué au résultat, sans nouvelle requête
     private(set) var state = State.idle
     private var request = UUID()
     private let service: FIRMSService
@@ -26,6 +27,10 @@ final class FireViewModel {
         hasKey = KeychainStore.read() != nil
         end = Date()
         start = Calendar.current.date(byAdding: .day, value: -6, to: Date()) ?? Date()
+    }
+
+    func visible(_ result: FireResult) -> FireResult {
+        FireCalculator.filter(result, confidence: confidence)
     }
 
     func saveKey() {

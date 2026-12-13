@@ -52,6 +52,25 @@ final class FireTests: XCTestCase {
         XCTAssertNil(FireCalculator.summarize([]).busiestDay)
     }
 
+    func testFiltreConfianceEtHistogramme() {
+        let fires = [
+            FireDetection(latitude: 0, longitude: 0, day: "2026-08-02", frp: 5, confidence: "l"),
+            FireDetection(latitude: 0, longitude: 0, day: "2026-08-01", frp: 9, confidence: "n"),
+            FireDetection(latitude: 0, longitude: 0, day: "2026-08-02", frp: 40, confidence: "h")
+        ]
+        let result = FireResult(detections: fires, summary: FireCalculator.summarize(fires),
+                                box: BoundingBox(west: 0, south: 0, east: 1, north: 1))
+        XCTAssertEqual(FireCalculator.filter(result, confidence: .all).summary.count, 3)
+        XCTAssertEqual(FireCalculator.filter(result, confidence: .nominal).summary.count, 2)
+        let haute = FireCalculator.filter(result, confidence: .high)
+        XCTAssertEqual(haute.summary.count, 1)
+        XCTAssertEqual(haute.summary.strongest?.frp, 40)
+        XCTAssertEqual(FireCalculator.dailyCounts(fires), [
+            DailyCount(day: "2026-08-01", count: 1),
+            DailyCount(day: "2026-08-02", count: 2)
+        ])
+    }
+
     func testLectureCSV() throws {
         let csv = header + "\n"
             + "44.5,1.2,330.1,0.4,0.4,2026-08-12,1312,N,VIIRS,n,2.0NRT,290.2,12.5,D\n"
