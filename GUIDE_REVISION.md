@@ -114,3 +114,9 @@ Pour réviser, suivre les quatre appels de PowerCacheTests. Le deuxième réutil
 ### Vérification demandée avec PVGIS
 
 Paris (48,8566 N, 2,3522 E), toit horizontal, 3 kWc. [NASA POWER](https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=2.3522&latitude=48.8566&start=2016&end=2025&format=JSON) donne 1 241,65 kWh/m²/an. Notre estimation vaut 2 979,95 kWh/an. [PVGIS](https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=48.8566&lon=2.3522&peakpower=3&loss=14&angle=0&aspect=0&outputformat=json) donne 2 850,15 kWh/an, notre estimation dépasse donc PVGIS de 4,6 %. Voir [la réponse enregistrée](Documentation/ParisPVGIS.json), outputs.totals.fixed.E_y. PVGIS utilise SARAH3 sur 2005–2023, 14 % de pertes système en entrée et des pertes physiques supplémentaires (21,43 % au total). Les données météo, périodes et modèles diffèrent. On vérifie l’ordre de grandeur, sans garantir une production réelle.
+
+## Solaire — saisie et état de l’écran
+
+[SolarViewModel.swift](ClimatSolaire/ViewModels/SolarViewModel.swift) conserve séparément la puissance et la surface pour retrouver le texte en changeant de mode. Les valeurs initiales de 3 kWc et 15 m² sont des exemples équivalents. size accepte le point et la virgule, refuse les valeurs vides, négatives ou nulles. load passe par loading, puis ready ou failed. Un UUID empêche une vieille réponse de remplacer la nouvelle. La ressource météo reste en mémoire quand on modifie la taille.
+
+Pour Wail, production(for: place) retourne un SolarProduction avec peakKW, monthlyKWh et annualKWh. Si le lieu courant diffère des coordonnées chargées ou si la saisie est invalide, le résultat est nil. Ne jamais remplacer nil par une production nulle. Proposer alors de renseigner la partie solaire. Les tests SolarViewModelTests simulent une série de dix ans et vérifient que doubler la puissance double la production sans nouvel appel réseau.

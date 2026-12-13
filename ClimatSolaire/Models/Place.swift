@@ -12,3 +12,7 @@ struct Place {
         return label ?? String(format: "%.4f°, %.4f°", coordinate.latitude, coordinate.longitude)
     }
 }
+
+extension Place {
+    var locationKey: [Double] { [coordinate.latitude, coordinate.longitude] }
+}
