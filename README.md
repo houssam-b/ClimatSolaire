@@ -81,7 +81,7 @@ Un même lieu peut venir d’Apple, de Nominatim ou d’un appui long, avec des 
 
 [NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/monthly/), en temporalité **mensuelle** (plus légère qu’une requête journalière sur 45 ans), fournit la température à 2 m du sol (`T2M`). Les clés du JSON sont des dates (`"198101"`, …), décodées dans un dictionnaire `[String: Double]`. Un bouton permet de passer de l’affichage en **graphique** (Swift Charts, toucher la courbe affiche une année) à l’affichage en **cartes** (une carte par année, plusieurs par ligne selon la largeur de l’écran ; orange = plus chaud que la moyenne des dix premières années), de 1981 à la dernière année complète.
 
-**Mesure retenue :** l’écart entre la moyenne des dix premières années et celle des dix dernières. Comparer deux moyennes sur dix ans limite le poids d’une année exceptionnelle. À Paris, entre 1981–1990 et 2016–2025, cet écart atteint +1,60 °C dans les données de test.
+**Mesure retenue :** l’écart entre la moyenne des dix premières années et celle des dix dernières. Comparer deux moyennes sur dix ans limite le poids d’une année exceptionnelle. L’application répond en une phrase, par exemple : « Paris s’est réchauffé de 1,60 °C entre 1981–1990 et 2016–2025 ». À Paris, cet écart atteint +1,60 °C dans les données de test.
 
 ## Fonctionnalité 2 : Solaire
 
@@ -124,6 +124,7 @@ L’API « area » de [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/area
 
 - **Rectangle de N km :** un degré de latitude vaut environ 111,32 km partout, mais un degré de longitude vaut 111,32 × cos(latitude) km (il rétrécit vers les pôles). On choisit un rayon de 25, 50, 100 ou 200 km.
 - **Période :** une requête couvre au plus 5 jours (l’API répond « Invalid day range. Expects [1..5]. » au-delà). La période choisie (3 mois au plus) est découpée en paquets de 5 jours, envoyés en parallèle avec un `TaskGroup`. Chaque jour compte comme une transaction : 3 mois restent loin du quota de 5 000 transactions par 10 minutes.
+- **Dates invalides :** une date de début après la date de fin, ou une période de plus de 3 mois, est signalée sous les dates, et la recherche est désactivée.
 - **Capteur et versions :** VIIRS S-NPP (pixels de 375 m). L’API `data_availability` donne le dernier jour de l’archive `VIIRS_SNPP_SP` : les jours jusqu’à cette date sont lus dans SP (archive), les suivants dans `VIIRS_SNPP_NRT` (quasi temps réel).
 
 L’écran affiche le nombre de détections, le jour le plus actif, le feu le plus intense (puissance radiative FRP, en MW), un histogramme du nombre de détections par jour et les détections sur une carte MapKit. Un filtre par niveau de confiance VIIRS (« Toutes », « Nominale + » = nominale ou haute, « Haute ») s’applique au résultat sans nouvelle requête. Pour garder la carte fluide, les points sont dessinés avec des `MapCircle` légers (2 000 au plus). L’application précise qu’une détection est un pixel chaud et non un incendie : un même feu en produit souvent des dizaines.
