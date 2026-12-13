@@ -2,7 +2,7 @@
 
 ## Où en est l’application ?
 
-On peut choisir un lieu et le retrouver dans les quatre onglets **Climat, Solaire, Rentabilité et Feux**. Les calculs et les données de la NASA restent à ajouter.
+On peut choisir un lieu et le retrouver dans les quatre onglets **Climat, Solaire, Rentabilité et Feux**. L’onglet Climat affiche les températures de la NASA. Les trois autres analyses restent à développer.
 
 ## Exemple avec Paris
 
@@ -53,7 +53,9 @@ Elle garde le lieu choisi et ferme la recherche ou la carte. Grâce à `@Observa
 
 ## Climat — Ce qu’on vient d’ajouter
 
-**Pourquoi l’écran n’a-t-il pas changé ?** On sait maintenant lire les températures de la NASA. Il reste à les récupérer pour la ville choisie, à calculer le réchauffement dans l’application et à afficher le graphique.
+[SectionHome.swift](ClimatSolaire/Views/SectionHome.swift) affiche l’accueil tant qu’on n’a choisi aucun lieu. Une fois le lieu choisi, [ClimateView.swift](ClimatSolaire/Views/ClimateView.swift) demande au ViewModel de charger les températures avec `.task`.
+
+Le `switch` choisit ce que l’on voit selon l’état du chargement. En cas d’erreur, « Réessayer » relance la demande. Quand les données arrivent, `summary` affiche l’écart entre deux périodes de dix ans et `graph` trace toutes les années. Touche la courbe pour lire une température. Le menu « Modifier » permet de changer de lieu.
 
 ### Exemple avec Paris
 
@@ -74,7 +76,7 @@ Appuie sur **⌘U** et ouvre [ClimateDataTests.swift](ClimatSolaireTests/Climate
 | Année absente | Si la moyenne de 1982 manque, le code signale 1982. |
 | Valeur −999 | Le code signale une donnée manquante. |
 
-**À retenir pour l’oral.** Pour estimer le réchauffement, on comparera deux périodes de dix ans afin de limiter l’effet d’une année exceptionnelle. Notre essai hors de l’application avec [les données de Paris](https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M&community=RE&longitude=2.3522&latitude=48.8566&start=1981&end=2025&format=JSON) donne 11,63 °C (2016–2025) − 10,03 °C (1981–1990) = **+1,60 °C**.
+**À retenir pour l’oral.** Pour estimer le réchauffement, on compare deux périodes de dix ans afin de limiter l’effet d’une année exceptionnelle. Notre essai hors de l’application avec [les données de Paris](https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M&community=RE&longitude=2.3522&latitude=48.8566&start=1981&end=2025&format=JSON) donne 11,63 °C (2016–2025) − 10,03 °C (1981–1990) = **+1,60 °C**.
 
 ## Comment récupérer les températures d’un lieu ?
 
@@ -86,10 +88,10 @@ Appuie sur **⌘U** et ouvre [ClimateDataTests.swift](ClimatSolaireTests/Climate
 
 [ClimateCalculator.swift](ClimatSolaire/Utilities/ClimateCalculator.swift) reçoit les températures dans l’ordre. Il vérifie qu’il y a au moins 20 années consécutives pour comparer deux périodes distinctes. `prefix(10)` prend les dix premières années et `suffix(10)` les dix dernières. Pour chaque groupe, `reduce` additionne les températures, puis on divise par 10.
 
-On soustrait la moyenne ancienne de la moyenne récente. À Paris, 11,633 − 10,030 = **+1,603 °C**. Un résultat négatif indique un refroidissement. On arrondira seulement à l’affichage. [Les tests](ClimatSolaireTests/ClimateCalculatorTests.swift) vérifient aussi les séries incomplètes.
+On soustrait la moyenne ancienne de la moyenne récente. À Paris, 11,633 − 10,030 = **+1,603 °C**. Un résultat négatif indique un refroidissement. On arrondit seulement à l’affichage. [Les tests](ClimatSolaireTests/ClimateCalculatorTests.swift) vérifient aussi les séries incomplètes.
 
 ## Qui coordonne le climat ?
 
-[ClimateViewModel.swift](ClimatSolaire/ViewModels/ClimateViewModel.swift) reçoit un lieu, demande ses températures au service NASA et les donne au calculateur. Il prépare quatre états pour le futur écran : attente d’un lieu, chargement, résultats ou erreur.
+[ClimateViewModel.swift](ClimatSolaire/ViewModels/ClimateViewModel.swift) reçoit un lieu, demande ses températures au service NASA et les donne au calculateur. Il prépare quatre états pour l’écran : attente d’un lieu, chargement, résultats ou erreur.
 
 Si on passe de Paris à Lyon, chaque demande a son propre identifiant. Seule la dernière peut modifier le résultat. En cas d’erreur, `retry()` relance la demande pour le lieu mémorisé. [Les tests](ClimatSolaireTests/ClimateViewModelTests.swift) simulent ces situations sans Internet.

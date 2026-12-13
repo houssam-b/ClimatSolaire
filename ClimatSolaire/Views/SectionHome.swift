@@ -13,8 +13,22 @@ struct SectionHome: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                overview
-                locationCard
+                if section == .climate, let place = model.place {
+                    HStack {
+                        Label(place.name, systemImage: "mappin.circle.fill")
+                            .font(.headline)
+                        Spacer()
+                        Menu("Modifier") {
+                            Button("Rechercher un lieu") { model.showSearch = true }
+                            Button("Choisir sur la carte") { model.showMap = true }
+                        }
+                    }
+                    ClimateView(place: place)
+                        .id([place.coordinate.latitude, place.coordinate.longitude])
+                } else {
+                    overview
+                    locationCard
+                }
             }
             .frame(maxWidth: 560)
             .padding(20)
