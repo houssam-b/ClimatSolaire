@@ -81,3 +81,9 @@ Appuie sur **⌘U** et ouvre [ClimateDataTests.swift](ClimatSolaireTests/Climate
 [NASAPowerService.swift](ClimatSolaire/Services/NASAPowerService.swift) prépare une requête avec les coordonnées du lieu et les années de 1981 à la dernière année complète. En 2026, il s’arrête donc à 2025. Avec `try await`, il attend la réponse sans bloquer l’écran. Si la NASA répond avec le statut HTTP 200, le service confie le JSON à `ClimateData` et renvoie les moyennes annuelles.
 
 [Les deux tests du service](ClimatSolaireTests/NASAPowerServiceTests.swift) remplacent Internet par une réponse locale. Le premier vérifie la requête et les 45 températures de Paris. Le second simule un serveur indisponible (HTTP 503) et vérifie que le service signale une erreur.
+
+## Calcul du réchauffement
+
+[ClimateCalculator.swift](ClimatSolaire/Utilities/ClimateCalculator.swift) reçoit les températures dans l’ordre. Il vérifie qu’il y a au moins 20 années consécutives pour comparer deux périodes distinctes. `prefix(10)` prend les dix premières années et `suffix(10)` les dix dernières. Pour chaque groupe, `reduce` additionne les températures, puis on divise par 10.
+
+On soustrait la moyenne ancienne de la moyenne récente. À Paris, 11,633 − 10,030 = **+1,603 °C**. Un résultat négatif indique un refroidissement. On arrondira seulement à l’affichage. [Les tests](ClimatSolaireTests/ClimateCalculatorTests.swift) vérifient aussi les séries incomplètes.
