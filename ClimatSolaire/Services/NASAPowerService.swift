@@ -67,3 +67,15 @@ struct NASAPowerService {
         return PowerResult(value: value, fromCache: false)
     }
 }
+
+extension NASAPowerService {
+    func solar(at coordinate: CLLocationCoordinate2D,
+               asOf date: Date = Date()) async throws -> PowerResult<SolarResource> {
+        let last = Calendar(identifier: .gregorian).component(.year, from: date) - 1
+        let years = (last - 9)...last
+        return try await monthly("ALLSKY_SFC_SW_DWN", at: coordinate, years: years) { data in
+            let solar = try JSONDecoder().decode(SolarData.self, from: data)
+            return SolarResource(years: years, monthlyIrradiation: try solar.irradiation(in: years))
+        }
+    }
+}
